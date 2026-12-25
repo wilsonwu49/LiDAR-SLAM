@@ -95,10 +95,13 @@ class ScanOdometry:
         self.cycle_prev = 0
         self.w_prev = None
         self.seq_prev = -1
+        self.list_gyro = []
 
     def update(self, ekf, angles, ranges, seq, a_m, w_m, cycle, dt):
         """Run once per cycle. Does nothing unless a new scan has arrived.
         Returns (scan_is_new, icp_ok); icp_ok is None when ICP did not run."""
+
+        self.list_gyro.append(w_m)
         if seq == self.seq_prev:
             return False, None
         pts = polar_to_body(angles, ranges)
@@ -109,12 +112,14 @@ class ScanOdometry:
         self.x_prev = copy.deepcopy(ekf.x)
         self.cycle_prev = cycle
         self.w_prev = w_m.copy()
+        self.list_gyro = []
         self.seq_prev = seq
         return True, ok
 
     def _fuse(self, ekf, pts, a_m, w_m, cycle, dt):
         """Match the two scans, convert the motion to speed and turn rate with an
         uncertainty, and give it to the EKF. Returns whether the EKF accepted it."""
+        avg_w_m = np.mean(self.list_gyro, axis=0)
         R_prev = quat_to_rot(self.x_prev.q)
         dp = R_prev.T @ (ekf.x.p - self.x_prev.p)
         dyaw = yaw_of(ekf.x.q) - yaw_of(self.x_prev.q)
@@ -129,7 +134,7 @@ class ScanOdometry:
         s_chord = 0.5 * np.linalg.norm((a_m - ekf.x.a_b)[:2]) * dt_scan + RATE_FLOOR
         s_yaw = 0.5 * abs(w_m[2] - self.w_prev[2]) + RATE_FLOOR
         R_v = T @ cov @ T.T + np.diag([s_chord ** 2, s_chord ** 2, s_yaw ** 2])
-        return ekf.update_icp_rates(rates[:2], rates[2], w_m, R_v)
+        return ekf.update_icp_rates(rates[:2], rates[2], avg_w_m, R_v)
 
 
 def navigate(sensors, grid, ekf, goal_xy, params, dt=0.02, goal_tol=0.10,
