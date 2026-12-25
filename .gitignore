@@ -3,3 +3,7 @@ __pycache__/
 venv/
 .venv/
 .vscode/
+hardware-plan/
+docs/review_checklists.md
+logs/
+experiments/results/
