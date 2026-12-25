@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent      # the project folder
 STAGES = [("estimation", "estimation"), ("scan_matching", "scan matching"), ("mapping", "mapping"),
           ("planning", "planning"), ("control", "control"), ("full_system", "full system")]
-SLOW = {"tests.full_system.test_navigate"}
+SLOW = {"tests.full_system.test_navigate", "tests.full_system.test_golden"}
 
 
 def discover():

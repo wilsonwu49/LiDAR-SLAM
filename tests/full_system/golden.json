@@ -1,0 +1,22 @@
+{
+  "AMD64": {
+    "use_covariance=True": {
+      "outcome": "reached",
+      "cycles": 747,
+      "true_final": [
+        7.924418952787326,
+        4.999157983044691,
+        0.07338378905245434
+      ]
+    },
+    "use_covariance=False": {
+      "outcome": "reached",
+      "cycles": 747,
+      "true_final": [
+        7.924418952787326,
+        4.999157983044691,
+        0.07338378905245434
+      ]
+    }
+  }
+}

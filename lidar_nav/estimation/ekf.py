@@ -8,6 +8,8 @@ from lidar_nav.estimation.measurement_models import encoder_h_and_H
 from lidar_nav.estimation.kalman import kalman_update, inject_and_reset
 from lidar_nav.estimation.consistency import nis
 
+NIS_GATE = chi2.ppf(0.99, df=3)
+
 
 class ESEKF:
     """Error-State EKF fusing BMI270 IMU (predict) with encoder + ICP (update).
@@ -50,7 +52,7 @@ class ESEKF:
         y = v_body_meas - h
         S = H @ self.P @ H.T + self.R_enc
 
-        if nis(y, S) > chi2.ppf(0.99, df=3):    # m=3 for encoder; 0.99 = single-step gate from §9.2
+        if nis(y, S) > NIS_GATE:    # m=3 for encoder; 0.99 = single-step gate from §9.2
             return False
         
         dx_hat, P_plus = kalman_update(self.P, H, self.R_enc, y)
@@ -85,7 +87,7 @@ class ESEKF:
 
         y = np.array([v_body_xy[0], v_body_xy[1], yaw_rate_meas]) - h
         S = H @ self.P @ H.T + R_v
-        if nis(y, S) > chi2.ppf(0.99, df=3):
+        if nis(y, S) > NIS_GATE:
             return False
 
         dx_hat, P_plus = kalman_update(self.P, H, R_v, y)
@@ -104,7 +106,7 @@ class ESEKF:
 
         y = rel_pose_meas - h
         S = H @ self.P @ H.T + R_icp
-        if nis(y, S) > chi2.ppf(0.99, df=3):
+        if nis(y, S) > NIS_GATE:
             return False
 
         dx_hat, P_plus = kalman_update(self.P, H, R_icp, y)

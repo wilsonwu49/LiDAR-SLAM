@@ -21,12 +21,19 @@ lidar_nav/              the robot code: what would run on the real robot
   mapping/              stage 3  log-odds occupancy grid, Bresenham ray tracing
   planning/             stage 4  wall inflation, A* search, path smoothing
   control/              stage 5  pure pursuit and the CBF-QP safety filter
+  hw/                   hardware input and output (empty for now)
+  runtime/              running the stack on the robot (empty for now)
 sim/                    fake robot and sensors, test worlds, video dashboard
 tests/                  pass/fail checks, one folder per stage, plus run_tests.py
 experiments/            Part F: fixed vs uncertainty-scaled CBF
   results/              saved data (.npz)
   archive/              earlier experiment, kept for reference
+firmware/               STM32 firmware (empty for now)
+tools/                  command-line helpers, such as the golden-test recorder
+config/                 robot configuration files (empty for now)
 docs/                   software plan, block diagram, videos/
+  hw/                   hardware documents
+  notes/                one note per task: what was built and why
 ```
 
 The study guides for each stage live one folder up, in `../Guides/`
