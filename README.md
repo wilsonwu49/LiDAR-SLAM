@@ -28,11 +28,11 @@ tests/                  pass/fail checks, one folder per stage, plus run_tests.p
 experiments/            Part F: fixed vs uncertainty-scaled CBF
   results/              saved data (.npz)
   archive/              earlier experiment, kept for reference
-firmware/               STM32 firmware (empty for now)
-tools/                  command-line helpers, such as the golden-test recorder
+firmware/               STM32 firmware: C, CMSIS registers, PlatformIO
+tools/                  LiDAR test, golden-test recorder
 config/                 robot configuration files (empty for now)
 docs/                   software plan, block diagram, videos/
-  hw/                   hardware documents
+  hw/                   hardware measurements, pin map, serial protocol
   notes/                one note per task: what was built and why
 ```
 
@@ -59,6 +59,11 @@ python -m sim.dashboard --world crowd --live   # live window (space pauses, q qu
 
 python -m experiments.final_run           # Part F, 30 paired seeds -> experiments/results/
 python -m experiments.final_plots         # figures -> docs/figures/
+```
+
+```
+python tools/test_lidar.py                # scan with a real RPLIDAR A1M8 -> logs/
+cd firmware && pio run -t upload          # build and flash the STM32
 ```
 
 Without `imageio-ffmpeg` the dashboard saves PNG frames instead of a video.

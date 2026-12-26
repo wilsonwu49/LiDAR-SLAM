@@ -8,7 +8,6 @@ docs/review_checklists.md
 logs/
 experiments/results/
 CLAUDE.md
-firmware/Debug/
-firmware/Release/
+firmware/.pio/
 firmware/tests/build/
 hardware/chassis/out/
